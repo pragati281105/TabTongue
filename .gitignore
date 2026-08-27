@@ -1,0 +1,33 @@
+# Local configuration / doc files
+docs/
+doc/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python caching & build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Project temporary folder
+tmp/
+
+# IDE / Editor configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

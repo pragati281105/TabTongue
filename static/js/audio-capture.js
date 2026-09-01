@@ -1,5 +1,7 @@
 /**
  * Module responsible for capturing browser tab audio using standard media APIs.
+ * Streams small chunks (500ms) to feed the backend's rolling buffer for
+ * incremental transcription.
  */
 export class AudioCapture {
     constructor() {
@@ -11,7 +13,7 @@ export class AudioCapture {
 
     /**
      * Start capturing display media audio.
-     * @param {Function} onChunk - Fired every 5 seconds with a Blob chunk of audio data.
+     * @param {Function} onChunk - Fired every 500ms with a Blob chunk of audio data.
      * @param {Function} onStop - Fired when recording stops.
      */
     async start(onChunk, onStop) {
@@ -53,8 +55,8 @@ export class AudioCapture {
                 }
             };
 
-            // Capture chunks every 5000ms
-            this.mediaRecorder.start(5000);
+            // Capture chunks every 400ms for low-latency real-time streaming
+            this.mediaRecorder.start(400);
         } catch (err) {
             this.stop();
             throw err;

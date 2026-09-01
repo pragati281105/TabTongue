@@ -22,6 +22,7 @@ export class WebSocketClient {
         this.socket = new WebSocket(fullUrl);
 
         this.socket.onopen = () => {
+            console.log("WebSocket connected successfully to:", fullUrl);
             this.notifyStatus('connected');
         };
 
@@ -36,7 +37,8 @@ export class WebSocketClient {
             }
         };
 
-        this.socket.onclose = () => {
+        this.socket.onclose = (event) => {
+            console.warn("WebSocket closed (code:", event.code, "reason:", event.reason, "). Reconnecting in 3s...");
             this.notifyStatus('disconnected');
             // Reconnect sequence
             setTimeout(() => this.connect(onMessage, onStatusChange), 3000);
